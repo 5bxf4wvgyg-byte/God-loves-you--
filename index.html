@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>God Loves You</title>
+  <meta name="description" content="A safe place for hope, scripture, prayer, and peace." />
+
+  <style>
+    :root{
+      --bg:#f6f7ff;
+      --card:#ffffff;
+      --text:#1f2430;
+      --muted:#5a6475;
+      --primary:#5b7cfa;
+      --primary2:#8a5bfa;
+      --border:#e6e8f1;
+      --shadow: 0 10px 30px rgba(20,30,60,.10);
+      --radius:18px;
+      --max: 980px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height:1.6;
+    }
+    a{color:var(--primary); text-decoration:none}
+    a:hover{text-decoration:underline}
+    .wrap{max-width:var(--max); margin:0 auto; padding:22px}
+    header{
+      background: linear-gradient(135deg, var(--primary), var(--primary2));
+      color:#fff;
+      padding:34px 0;
+    }
+    .top{
+      display:flex; gap:14px; align-items:center; justify-content:space-between;
+      flex-wrap:wrap;
+    }
+    .brand{
+      display:flex; flex-direction:column; gap:6px;
+    }
+    .brand h1{margin:0; font-size:32px; letter-spacing:.2px}
+    .brand p{margin:0; opacity:.92}
+    nav{
+      display:flex; gap:10px; flex-wrap:wrap;
+    }
+    .pill{
+      display:inline-block;
+      padding:10px 14px;
+      border-radius:999px;
+      background: rgba(255,255,255,.18);
+      color:#fff;
+      border:1px solid rgba(255,255,255,.22);
+      font-weight:600;
+      font-size:14px;
+    }
+    .pill:hover{background: rgba(255,255,255,.28); text-decoration:none}
+    .grid{
+      display:grid;
+      grid-template-columns: 1fr;
+      gap:16px;
+      margin-top:-22px;
+    }
+    @media(min-width: 880px){
+      .grid{grid-template-columns: 1.15fr .85fr;}
+    }
+    .card{
+      background: var(--card);
+      border:1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding:18px;
+    }
+    .card h2{margin:0 0 8px; font-size:20px}
+    .muted{color:var(--muted)}
+    .btn{
+      appearance:none;
+      border:none;
+      background: var(--primary);
+      color:#fff;
+      font-weight:700;
+      padding:12px 16px;
+      border-radius: 12px;
+      cursor:pointer;
+      font-size:15px;
+    }
+    .btn:hover{filter:brightness(.97)}
+    .btn.secondary{
+      background: #eef1ff;
+      color: var(--primary);
+      border: 1px solid #d9e0ff;
+    }
+    .row{display:flex; gap:10px; flex-wrap:wrap; align-items:center}
+    .divider{height:1px; background:var(--border); margin:14px 0}
+    .note{
+      background:#f2f6ff;
+      border:1px solid #d9e6ff;
+      border-radius:14px;
+      padding:12px;
+      color:#2b3a6b;
+    }
+    .list{margin:10px 0 0; padding-left:18px}
+    .tagbar{display:flex; gap:8px; flex-wrap:wrap; margin-top:10px}
+    .tag{
+      border:1px solid var(--border);
+      background:#fff;
+      border-radius:999px;
+      padding:8px 12px;
+      cursor:pointer;
+      font-weight:600;
+      font-size:14px;
+    }
+    .tag:hover{border-color:#cfd6ff}
+    .scriptureBox{
+      border:1px solid var(--border);
+      border-radius:14px;
+      padding:12px;
+      background:#fff;
+      min-height:120px;
+      white-space:pre-wrap;
+    }
+    label{font-weight:700; display:block; margin-bottom:6px}
+    input, textarea{
+      width:100%;
+      border:1px solid var(--border);
+      border-radius:12px;
+      padding:12px;
+      font-size:15px;
+      outline:none;
+      background:#fff;
+    }
+    input:focus, textarea:focus{border-color:#c3ccff; box-shadow:0 0 0 4px rgba(91,124,250,.12)}
+    footer{padding:22px 0; text-align:center; color:var(--muted)}
+    .small{font-size:13px}
+    .hidden{display:none}
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="wrap">
+      <div class="top">
+        <div class="brand">
+          <h1>God Loves You</h1>
+          <p>You are not alone. This is a safe place for hope, scripture, prayer, and peace.</p>
+        </div>
+        <nav aria-label="Site navigation">
+          <a class="pill" href="#home">Home</a>
+          <a class="pill" href="#learn">Learn</a>
+          <a class="pill" href="#scripture">Scripture</a>
+          <a class="pill" href="#prayer">Prayer</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap" id="home">
+    <div class="grid">
+      <!-- LEFT COLUMN -->
+      <section class="card">
+        <h2>Start Here</h2>
+        <p class="muted">
+          If you’re hurting, confused, or just curious—welcome. You can learn who God is, read scripture by topic,
+          and submit an anonymous prayer request.
+        </p>
+
+        <div class="note">
+          <strong>Simple reminder:</strong> God is near to the brokenhearted (Psalm 34:18).
+        </div>
+
+        <div class="divider"></div>
+
+        <h2 id="learn">Learn About God</h2>
+        <p>
+          God is not far away or only for “perfect” people. The Bible shows a God who loves, forgives,
+          and invites us to come close.
+        </p>
+
+        <h3>Who is Jesus?</h3>
+        <p class="muted">
+          Jesus shows us what God is like—full of truth and love. He came to save, heal, and restore.
+        </p>
+
+        <ul class="list">
+          <li><strong>God loves you:</strong> John 3:16</li>
+          <li><strong>Jesus gives rest:</strong> Matthew 11:28</li>
+          <li><strong>Nothing can separate you:</strong> Romans 8:38–39</li>
+        </ul>
+
+        <div class="divider"></div>
+
+        <h3>How to Pray (simple)</h3>
+        <p class="muted">You can pray like this—honest and simple:</p>
+        <div class="scriptureBox" aria-label="Simple prayer example">
+God, I’m here. I need You.
+Please forgive me, lead me, and help me.
+Give me peace and strength today.
+In Jesus’ name, amen.
+        </div>
+
+        <div class="row" style="margin-top:12px">
+          <a class="btn" href="#scripture">Read Scripture by Topic</a>
+          <a class="btn secondary" href="#prayer">Submit a Prayer</a>
+        </div>
+      </section>
+
+      <!-- RIGHT COLUMN -->
+      <aside class="card">
+        <h2>Quick Scripture</h2>
+        <p class="muted">Tap a topic to show verses.</p>
+
+        <div class="tagbar" role="group" aria-label="Scripture topics">
+          <button class="tag" data-topic="peace">Peace</button>
+          <button class="tag" data-topic="fear">Fear</button>
+          <button class="tag" data-topic="anxiety">Anxiety</button>
+          <button class="tag" data-topic="hope">Hope</button>
+          <button class="tag" data-topic="forgiveness">Forgiveness</button>
+          <button class="tag" data-topic="guidance">Guidance</button>
+        </div>
+
+        <div class="divider"></div>
+
+        <div id="scripture" class="scriptureBox" aria-label="Scripture display">
+Tap a topic above to display scripture.
+        </div>
+
+        <p class="small muted" style="margin-top:10px">
+          (Verses shown are short excerpts. You can read the full chapter in your Bible app.)
+        </p>
+      </aside>
+    </div>
+
+    <section class="card" style="margin-top:16px" id="prayer">
+      <h2>Anonymous Prayer Request</h2>
+      <p class="muted">
+        Share what’s on your heart. No names. No judgment. If you want a reply, you can choose to add your email—optional.
+      </p>
+
+      <!-- IMPORTANT: Replace the action URL with your Formspree link -->
+      <!-- Example: https://formspree.io/f/abcdwxyz -->
+      <form id="prayerForm" action="PASTE_YOUR_FORMSPREE_LINK_HERE" method="POST">
+        <label for="request">Your prayer request</label>
+        <textarea id="request" name="request" rows="6" placeholder="Write your prayer request here..." required></textarea>
+
+        <div class="divider"></div>
+
+        <label for="email">Email (optional, only if you want a reply)</label>
+        <input id="email" name="email" type="email" placeholder="optional@example.com" />
+
+        <div class="divider"></div>
+
+        <button class="btn" type="submit">Submit Prayer</button>
+        <p class="small muted" style="margin-top:10px">
+          If you didn’t add your email, it stays anonymous. 💛
+        </p>
+
+        <p id="formHint" class="small" style="margin-top:10px; color:#b00020;">
+          <!-- This message will show only if you forget to add the Formspree link -->
+        </p>
+      </form>
+    </section>
+
+    <footer>
+      <div class="small">© 2025 God Loves You</div>
+    </footer>
+  </main>
+
+  <script>
+    // Scripture topics (short excerpts)
+    const verses = {
+      peace: [
+        "Philippians 4:6–7 — Do not be anxious... the peace of God... will guard your hearts and minds.",
+        "John 14:27 — Peace I leave with you; my peace I give to you."
+      ],
+      fear: [
+        "Isaiah 41:10 — Do not fear, for I am with you... I will strengthen you.",
+        "2 Timothy 1:7 — God gave us a spirit not of fear but of power and love and self-control."
+      ],
+      anxiety: [
+        "1 Peter 5:7 — Cast all your anxiety on Him because He cares for you.",
+        "Matthew 6:34 — Do not worry about tomorrow... today has enough trouble of its own."
+      ],
+      hope: [
+        "Romans 15:13 — May the God of hope fill you with all joy and peace as you trust in Him.",
+        "Jeremiah 29:11 — Plans to prosper you... plans to give you hope and a future."
+      ],
+      forgiveness: [
+        "1 John 1:9 — If we confess our sins, He is faithful and just to forgive us.",
+        "Ephesians 4:32 — Forgive one another, as God in Christ forgave you."
+      ],
+      guidance: [
+        "Proverbs 3:5–6 — Trust in the Lord... He will make your paths straight.",
+        "Psalm 119:105 — Your word is a lamp to my feet and a light to my path."
+      ]
+    };
+
+    const box = document.getElementById("scripture");
+    document.querySelectorAll(".tag").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const t = btn.getAttribute("data-topic");
+        const list = verses[t] || ["No verses found."];
+        box.textContent = list.join("\n\n");
+        // jump down slightly for mobile users
+        box.scrollIntoView({ behavior: "smooth", block: "center" });
+      });
+    });
+
+    // Formspree link safety check
+    const form = document.getElementById("prayerForm");
+    const hint = document.getElementById("formHint");
+    form.addEventListener("submit", (e) => {
+      if (form.action.includes("PASTE_YOUR_FORMSPREE_LINK_HERE")) {
+        e.preventDefault();
+        hint.textContent = "You still need to paste your Formspree link into the form action (near the Prayer section).";
+      }
+    });
+  </script>
+</body>
+</html>
