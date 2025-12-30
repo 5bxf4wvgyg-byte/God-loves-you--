@@ -1,0 +1,757 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>God Loves You</title>
+  <meta name="description" content="A safe place for hope, scripture, prayer, and peace." />
+
+  <style>
+    :root{
+      /* SKY + COLOR POP */
+      --sky1:#bfe9ff;
+      --sky2:#eefbff;
+
+      /* Greens + raspberries */
+      --leaf1:#226a2f;
+      --leaf2:#3fb060;
+      --leaf3:#9af0b3;
+
+      --rasp:#d81a5b;
+      --rasp2:#ff4d8a;
+      --berry:#a30d45;
+      --sun:#ffe08a;
+
+      --card:#ffffffd9;
+      --text:#1f2430;
+      --muted:#4f5b6b;
+
+      --primary:#226a2f;
+      --primary2:#3fb060;
+      --accent: var(--rasp2);
+      --accent2:#ffb44a;
+
+      --border:#e6efe6;
+      --shadow: 0 18px 40px rgba(20,40,60,.12);
+      --radius:18px;
+      --max: 1020px;
+    }
+
+    *{box-sizing:border-box}
+
+    body{
+      margin:0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color: var(--text);
+      line-height:1.65;
+      overflow-x:hidden;
+
+      /* CHECKERED “PICNIC” BACKGROUND + SKY */
+      background:
+        /* subtle clouds */
+        radial-gradient(70px 40px at 20% 12%, rgba(255,255,255,.85) 0 55%, rgba(255,255,255,0) 60%),
+        radial-gradient(90px 50px at 60% 9%, rgba(255,255,255,.80) 0 55%, rgba(255,255,255,0) 60%),
+        radial-gradient(120px 60px at 84% 17%, rgba(255,255,255,.75) 0 55%, rgba(255,255,255,0) 60%),
+
+        /* sky gradient */
+        linear-gradient(180deg, var(--sky1), var(--sky2) 42%, rgba(255,255,255,.0) 42%),
+
+        /* checkered (raspberry + cream) */
+        linear-gradient(90deg, rgba(216,26,91,.14) 0 50%, rgba(255,255,255,.0) 50% 100%),
+        linear-gradient(0deg, rgba(216,26,91,.14) 0 50%, rgba(255,255,255,.0) 50% 100%),
+        linear-gradient(90deg, rgba(216,26,91,.08) 0 50%, rgba(255,255,255,.0) 50% 100%),
+        linear-gradient(0deg, rgba(216,26,91,.08) 0 50%, rgba(255,255,255,.0) 50% 100%),
+        linear-gradient(180deg, #fff7fb, #fff7fb);
+
+      background-size:
+        auto,
+        auto,
+        auto,
+        auto,
+        84px 84px,
+        84px 84px,
+        84px 84px,
+        84px 84px,
+        auto;
+
+      background-position:
+        0 0,
+        0 0,
+        0 0,
+        0 0,
+        0 45vh,
+        0 45vh,
+        42px 45vh,
+        42px 45vh,
+        0 0;
+    }
+
+    a{color:var(--primary); text-decoration:none}
+    a:hover{text-decoration:underline}
+
+    .wrap{max-width:var(--max); margin:0 auto; padding:22px}
+
+    /* DECOR layer */
+    .decor{
+      position:fixed;
+      inset:0;
+      pointer-events:none;
+      z-index:0;
+    }
+
+    /* Birds */
+    .bird{
+      position:absolute;
+      width:70px;
+      height:30px;
+      opacity:.55;
+      filter: drop-shadow(0 8px 10px rgba(0,0,0,.08));
+      animation: drift 18s linear infinite;
+    }
+    .bird.b2{animation-duration: 24s; opacity:.45; transform: scale(.9)}
+    .bird.b3{animation-duration: 30s; opacity:.35; transform: scale(.8)}
+    @keyframes drift{
+      0%{ transform: translateX(-120px) translateY(0px) }
+      50%{ transform: translateX(55vw) translateY(-10px) }
+      100%{ transform: translateX(120vw) translateY(8px) }
+    }
+
+    /* Ladybugs */
+    .ladybug{
+      position:absolute;
+      width:26px; height:26px;
+      border-radius:50%;
+      background:
+        radial-gradient(circle at 30% 35%, rgba(255,255,255,.7) 0 16%, rgba(255,255,255,0) 20%),
+        radial-gradient(circle at 45% 55%, #000 0 8%, rgba(0,0,0,0) 9%),
+        radial-gradient(circle at 68% 44%, #000 0 8%, rgba(0,0,0,0) 9%),
+        radial-gradient(circle at 57% 72%, #000 0 8%, rgba(0,0,0,0) 9%),
+        radial-gradient(circle at 35% 78%, #000 0 7%, rgba(0,0,0,0) 8%),
+        linear-gradient(90deg, rgba(0,0,0,.9) 0 9%, rgba(0,0,0,0) 9% 91%, rgba(0,0,0,.9) 91% 100%),
+        radial-gradient(circle at 50% 50%, #ff2f4f 0 68%, #d81a35 75%, #b01027 100%);
+      box-shadow: 0 12px 18px rgba(0,0,0,.10);
+      opacity:.9;
+      animation: crawlA 26s linear infinite;
+    }
+    .ladybug::before{
+      content:"";
+      position:absolute;
+      top:-5px; left:7px;
+      width:12px; height:10px;
+      background:#1a1a1a;
+      border-radius:10px 10px 12px 12px;
+    }
+    .ladybug::after{
+      content:"";
+      position:absolute;
+      inset:0;
+      background: linear-gradient(90deg, transparent 0 48%, rgba(0,0,0,.95) 49% 51%, transparent 52% 100%);
+      border-radius:50%;
+      opacity:.9;
+    }
+
+    @keyframes crawlA{
+      0%{ transform: translate(-25vw, 92vh) rotate(10deg) }
+      35%{ transform: translate(10vw, 70vh) rotate(-10deg) }
+      70%{ transform: translate(55vw, 45vh) rotate(12deg) }
+      100%{ transform: translate(120vw, 20vh) rotate(-14deg) }
+    }
+    @keyframes crawlB{
+      0%{ transform: translate(110vw, 85vh) rotate(-8deg) }
+      35%{ transform: translate(70vw, 62vh) rotate(12deg) }
+      70%{ transform: translate(35vw, 40vh) rotate(-10deg) }
+      100%{ transform: translate(-30vw, 15vh) rotate(8deg) }
+    }
+    @keyframes crawlC{
+      0%{ transform: translate(-30vw, 60vh) rotate(6deg) }
+      50%{ transform: translate(45vw, 78vh) rotate(-12deg) }
+      100%{ transform: translate(120vw, 62vh) rotate(10deg) }
+    }
+
+    header{position:relative; z-index:1; padding:34px 0 18px;}
+
+    .hero{
+      background:
+        radial-gradient(200px 120px at 85% 10%, rgba(255,224,138,.55) 0 55%, rgba(255,224,138,0) 60%),
+        linear-gradient(135deg, rgba(34,106,47,.92), rgba(63,176,96,.85));
+      color:#fff;
+      border:1px solid rgba(255,255,255,.25);
+      border-radius: 26px;
+      box-shadow: var(--shadow);
+      padding: 18px;
+      position:relative;
+      overflow:hidden;
+    }
+    .hero::before{
+      content:"";
+      position:absolute;
+      inset:-40px -40px auto -40px;
+      height:95px;
+      background:
+        radial-gradient(circle at 20px 40px, rgba(255,255,255,.20) 0 18px, rgba(255,255,255,0) 19px),
+        radial-gradient(circle at 70px 50px, rgba(255,255,255,.18) 0 20px, rgba(255,255,255,0) 21px),
+        radial-gradient(circle at 120px 42px, rgba(255,255,255,.18) 0 18px, rgba(255,255,255,0) 19px);
+      opacity:.65;
+      pointer-events:none;
+    }
+
+    .top{display:flex; gap:14px; align-items:center; justify-content:space-between; flex-wrap:wrap;}
+    .brand{display:flex; flex-direction:column; gap:6px;}
+    .brand h1{margin:0; font-size:34px; text-shadow: 0 10px 22px rgba(0,0,0,.18);}
+    .brand p{margin:0; opacity:.95;}
+
+    nav{display:flex; gap:10px; flex-wrap:wrap;}
+    .pill{
+      display:inline-block;
+      padding:10px 14px;
+      border-radius:999px;
+      background: rgba(255,255,255,.18);
+      color:#fff;
+      border:1px solid rgba(255,255,255,.25);
+      font-weight:800;
+      font-size:14px;
+      backdrop-filter: blur(6px);
+    }
+    .pill:hover{background: rgba(255,255,255,.28); text-decoration:none}
+
+    main{position:relative; z-index:1;}
+
+    .grid{
+      display:grid;
+      grid-template-columns: 1fr;
+      gap:16px;
+      margin-top:16px;
+    }
+    @media(min-width: 900px){
+      .grid{grid-template-columns: 1.15fr .85fr;}
+    }
+
+    .card{
+      background: var(--card);
+      border:1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding:18px;
+      backdrop-filter: blur(8px);
+      position:relative;
+      overflow:hidden;
+    }
+    .card::before{
+      content:"";
+      position:absolute;
+      inset:0;
+      background:
+        radial-gradient(circle at 12px 14px, rgba(63,176,96,.22) 0 9px, rgba(63,176,96,0) 10px),
+        radial-gradient(circle at 38px 30px, rgba(255,180,74,.18) 0 8px, rgba(255,180,74,0) 9px),
+        radial-gradient(circle at 76px 18px, rgba(255,77,138,.18) 0 9px, rgba(255,77,138,0) 10px);
+      opacity:.6;
+      pointer-events:none;
+      mix-blend-mode:multiply;
+    }
+
+    .card h2{margin:0 0 8px; font-size:20px}
+    .card h3{margin:14px 0 6px}
+    .muted{color:var(--muted)}
+
+    .btn{
+      border:none;
+      background: linear-gradient(135deg, var(--primary), var(--primary2));
+      color:#fff;
+      font-weight:900;
+      padding:12px 16px;
+      border-radius: 14px;
+      cursor:pointer;
+      font-size:15px;
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      box-shadow: 0 12px 24px rgba(34,106,47,.22);
+    }
+    .btn:hover{filter:brightness(.98)}
+    .btn.secondary{
+      background: linear-gradient(135deg, rgba(255,77,138,.20), rgba(216,26,91,.12));
+      color: var(--berry);
+      border: 1px solid rgba(216,26,91,.22);
+      box-shadow: 0 12px 22px rgba(0,0,0,.08);
+      font-weight:900;
+    }
+
+    .row{display:flex; gap:10px; flex-wrap:wrap; align-items:center}
+    .divider{height:1px; background:rgba(34,106,47,.18); margin:14px 0}
+
+    .note{
+      background: rgba(255,255,255,.85);
+      border:1px solid rgba(216,26,91,.18);
+      border-radius:14px;
+      padding:12px;
+      color:#2a2a2a;
+    }
+
+    .list{margin:10px 0 0; padding-left:18px}
+
+    .tagbar{display:flex; gap:8px; flex-wrap:wrap; margin-top:10px}
+    .tag{
+      border:1px solid rgba(216,26,91,.18);
+      background: rgba(255,255,255,.85);
+      border-radius:999px;
+      padding:8px 12px;
+      cursor:pointer;
+      font-weight:900;
+      font-size:14px;
+    }
+    .tag:hover{border-color: rgba(216,26,91,.35)}
+
+    .scriptureBox{
+      border:1px solid rgba(34,106,47,.18);
+      border-radius:14px;
+      padding:12px;
+      background: rgba(255,255,255,.88);
+      min-height:120px;
+      white-space:pre-wrap;
+    }
+
+    /* QUIZ */
+    .quizQ{margin:12px 0 6px; font-weight:900}
+    .quizOpt{
+      display:block;
+      padding:10px 12px;
+      border-radius:14px;
+      border:1px solid rgba(34,106,47,.18);
+      background: rgba(255,255,255,.88);
+      margin:8px 0;
+      cursor:pointer;
+      font-weight:800;
+    }
+    .quizOpt:hover{border-color: rgba(216,26,91,.30)}
+    .result{
+      margin-top:12px;
+      border:1px dashed rgba(216,26,91,.35);
+      background: rgba(255,255,255,.92);
+      border-radius:14px;
+      padding:12px;
+    }
+
+    .small{font-size:13px}
+    footer{padding:22px 0; text-align:center; color:rgba(25,35,45,.72);}
+
+    /* Forest strip */
+    .forest{
+      position:fixed; left:0; right:0; bottom:0;
+      height:160px; z-index:0; pointer-events:none;
+      background:
+        radial-gradient(170px 140px at 8% 90%, rgba(34,106,47,.65) 0 60%, rgba(34,106,47,0) 61%),
+        radial-gradient(210px 160px at 22% 110%, rgba(63,176,96,.62) 0 60%, rgba(63,176,96,0) 61%),
+        radial-gradient(190px 140px at 40% 100%, rgba(34,106,47,.62) 0 60%, rgba(34,106,47,0) 61%),
+        radial-gradient(260px 190px at 60% 120%, rgba(63,176,96,.58) 0 60%, rgba(63,176,96,0) 61%),
+        radial-gradient(210px 160px at 78% 115%, rgba(34,106,47,.60) 0 60%, rgba(34,106,47,0) 61%),
+        radial-gradient(240px 180px at 92% 120%, rgba(63,176,96,.56) 0 60%, rgba(63,176,96,0) 61%),
+        linear-gradient(180deg, rgba(0,0,0,0), rgba(34,106,47,.18) 55%, rgba(34,106,47,.26));
+      opacity:.95;
+    }
+
+    section[id], div[id]{scroll-margin-top: 18px;}
+  </style>
+</head>
+
+<body>
+  <div class="decor" aria-hidden="true">
+    <!-- Birds -->
+    <svg class="bird b1" style="top:8%; left:-120px" viewBox="0 0 120 40">
+      <path d="M10 25 Q30 10 50 25 T90 25" fill="none" stroke="rgba(10,40,80,.55)" stroke-width="5" stroke-linecap="round"/>
+      <path d="M40 25 Q60 8 80 25" fill="none" stroke="rgba(10,40,80,.45)" stroke-width="4" stroke-linecap="round"/>
+    </svg>
+    <svg class="bird b2" style="top:15%; left:-160px" viewBox="0 0 120 40">
+      <path d="M10 25 Q30 12 50 25 T90 25" fill="none" stroke="rgba(10,40,80,.45)" stroke-width="4.5" stroke-linecap="round"/>
+      <path d="M42 25 Q60 10 78 25" fill="none" stroke="rgba(10,40,80,.35)" stroke-width="3.5" stroke-linecap="round"/>
+    </svg>
+    <svg class="bird b3" style="top:22%; left:-200px" viewBox="0 0 120 40">
+      <path d="M10 25 Q30 14 50 25 T90 25" fill="none" stroke="rgba(10,40,80,.35)" stroke-width="4" stroke-linecap="round"/>
+    </svg>
+
+    <!-- MANY LADYBUGS (JS will position + animate) -->
+    <div id="bugField"></div>
+  </div>
+
+  <div class="forest" aria-hidden="true"></div>
+
+  <header>
+    <div class="wrap">
+      <div class="hero" id="home">
+        <div class="top">
+          <div class="brand">
+            <h1>God Loves You</h1>
+            <p>You are not alone. This is a safe place for hope, scripture, prayer, and peace.</p>
+          </div>
+          <nav aria-label="Site navigation">
+            <a class="pill" href="#home">Home</a>
+            <a class="pill" href="#learn">Learn</a>
+            <a class="pill" href="#scripture">Scripture</a>
+            <a class="pill" href="#resources">Resources</a>
+            <a class="pill" href="#quiz">Disciple Quiz</a>
+            <a class="pill" href="#prayer">Prayer</a>
+          </nav>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="grid">
+      <!-- LEFT -->
+      <section class="card">
+        <h2>Start Here</h2>
+        <p class="muted">
+          If you’re hurting, confused, or just curious—welcome. You can learn who God is, read scripture by topic,
+          and send a prayer request (opens your email).
+        </p>
+
+        <div class="note">
+          <strong>Simple reminder:</strong> God is near to the brokenhearted (Psalm 34:18).
+        </div>
+
+        <div class="divider"></div>
+
+        <h2 id="learn">Learn About God</h2>
+        <p>
+          God is not far away or only for “perfect” people. The Bible shows a God who loves, forgives,
+          and invites us to come close.
+        </p>
+
+        <h3>Who is Jesus?</h3>
+        <p class="muted">
+          Jesus shows us what God is like—full of truth and love. He came to save, heal, and restore.
+        </p>
+
+        <ul class="list">
+          <li><strong>God loves you:</strong> John 3:16</li>
+          <li><strong>Jesus gives rest:</strong> Matthew 11:28</li>
+          <li><strong>Nothing can separate you:</strong> Romans 8:38–39</li>
+        </ul>
+
+        <div class="divider"></div>
+
+        <h3>How to Pray (simple)</h3>
+        <p class="muted">You can pray like this—honest and simple:</p>
+        <div class="scriptureBox" aria-label="Simple prayer example">
+God, I’m here. I need You.
+Please forgive me, lead me, and help me.
+Give me peace and strength today.
+In Jesus’ name, amen.
+        </div>
+
+        <div class="row" style="margin-top:12px">
+          <a class="btn" href="#scripture">📖 Read Scripture by Topic</a>
+          <a class="btn secondary" href="#prayer">🐞 Submit a Prayer</a>
+        </div>
+
+        <div class="divider"></div>
+
+        <h3>Next steps (super simple)</h3>
+        <ul class="list">
+          <li><strong>Talk to God:</strong> Tell Him what you’re feeling—no fancy words required.</li>
+          <li><strong>Read a little:</strong> Start with John, Psalms, or Proverbs.</li>
+          <li><strong>Ask for help:</strong> If you’re overwhelmed, reach out to someone safe and supportive.</li>
+        </ul>
+      </section>
+
+      <!-- RIGHT -->
+      <aside class="card">
+        <h2>Quick Scripture</h2>
+        <p class="muted">Tap a topic to show verses.</p>
+
+        <div class="tagbar" role="group" aria-label="Scripture topics">
+          <button class="tag" data-topic="peace">Peace</button>
+          <button class="tag" data-topic="fear">Fear</button>
+          <button class="tag" data-topic="anxiety">Anxiety</button>
+          <button class="tag" data-topic="hope">Hope</button>
+          <button class="tag" data-topic="forgiveness">Forgiveness</button>
+          <button class="tag" data-topic="guidance">Guidance</button>
+          <button class="tag" data-topic="grief">Grief</button>
+          <button class="tag" data-topic="strength">Strength</button>
+          <button class="tag" data-topic="lonely">Loneliness</button>
+          <button class="tag" data-topic="healing">Healing</button>
+        </div>
+
+        <div class="divider"></div>
+
+        <div id="scripture" class="scriptureBox" aria-label="Scripture display">
+Tap a topic above to display scripture.
+        </div>
+
+        <p class="small muted" style="margin-top:10px">
+          (Verses shown are short excerpts. You can read the full chapter in your Bible app.)
+        </p>
+      </aside>
+    </div>
+
+    <!-- RESOURCES -->
+    <section class="card" style="margin-top:16px" id="resources">
+      <h2>More Resources About God</h2>
+      <p class="muted">Pick a section for quick, comforting truth.</p>
+
+      <div class="divider"></div>
+
+      <h3>When you feel unworthy</h3>
+      <div class="scriptureBox">
+• Romans 5:8 — While we were still sinners, Christ died for us.
+• Ephesians 2:8–9 — Saved by grace through faith… not by works.
+• 1 John 3:1 — See what great love the Father has given us…
+      </div>
+
+      <h3>When you need direction</h3>
+      <div class="scriptureBox">
+• James 1:5 — If any of you lacks wisdom, ask God…
+• Psalm 32:8 — I will instruct you and teach you…
+• Proverbs 16:9 — A person plans… but the Lord directs…
+      </div>
+
+      <h3>When you feel anxious or panicky</h3>
+      <div class="scriptureBox">
+• Isaiah 26:3 — You keep in perfect peace those whose minds are stayed on You.
+• Psalm 56:3 — When I am afraid, I put my trust in You.
+• Philippians 4:6–7 — The peace of God… will guard your hearts and minds.
+      </div>
+
+      <h3>Who God is (simple truths)</h3>
+      <ul class="list">
+        <li><strong>God is love:</strong> 1 John 4:8</li>
+        <li><strong>God is close:</strong> Psalm 34:18</li>
+        <li><strong>God forgives:</strong> 1 John 1:9</li>
+        <li><strong>God restores:</strong> Joel 2:25</li>
+        <li><strong>God gives peace:</strong> John 14:27</li>
+      </ul>
+    </section>
+
+    <!-- DISCIPLE QUIZ -->
+    <section class="card" style="margin-top:16px" id="quiz">
+      <h2>Which Disciple Can You Relate to Most?</h2>
+      <p class="muted">Answer a few quick questions and get a sweet result.</p>
+
+      <div class="divider"></div>
+
+      <div class="quizQ">1) When life gets hard, you usually…</div>
+      <label class="quizOpt"><input type="radio" name="q1" value="john"> Stay close and look for love + comfort</label>
+      <label class="quizOpt"><input type="radio" name="q1" value="peter"> Act fast—sometimes you leap before thinking</label>
+      <label class="quizOpt"><input type="radio" name="q1" value="thomas"> Need proof/reassurance before you feel okay</label>
+      <label class="quizOpt"><input type="radio" name="q1" value="matthew"> Try to organize, plan, or figure it out logically</label>
+
+      <div class="quizQ">2) Your biggest growth area is…</div>
+      <label class="quizOpt"><input type="radio" name="q2" value="peter"> Consistency (you love God but you’re still learning steadiness)</label>
+      <label class="quizOpt"><input type="radio" name="q2" value="thomas"> Trust (you want to believe, but fear makes you hesitate)</label>
+      <label class="quizOpt"><input type="radio" name="q2" value="john"> Receiving love (you forget you’re deeply loved)</label>
+      <label class="quizOpt"><input type="radio" name="q2" value="matthew"> Letting go (you carry pressure to do things “right”)</label>
+
+      <div class="quizQ">3) What do you most need from God today?</div>
+      <label class="quizOpt"><input type="radio" name="q3" value="john"> Comfort + closeness</label>
+      <label class="quizOpt"><input type="radio" name="q3" value="peter"> Strength + courage</label>
+      <label class="quizOpt"><input type="radio" name="q3" value="thomas"> Peace for your mind</label>
+      <label class="quizOpt"><input type="radio" name="q3" value="matthew"> Direction + clarity</label>
+
+      <div class="row" style="margin-top:12px">
+        <button class="btn" id="quizBtn">🌿 Get my result</button>
+        <button class="btn secondary" id="quizReset">🍓 Reset</button>
+      </div>
+
+      <div id="quizResult" class="result" style="display:none;"></div>
+    </section>
+
+    <!-- PRAYER (EMAIL OPENS) -->
+    <section class="card" style="margin-top:16px" id="prayer">
+      <h2>Anonymous Prayer Request</h2>
+      <p class="muted">Tap the button—opens your email app. No name required. 💛</p>
+
+      <div class="note" style="margin:12px 0;">
+        <strong>Tip:</strong> Leave it unsigned if you want. It will still send to the inbox.
+      </div>
+
+      <div class="row" style="margin-top:12px">
+        <a class="btn"
+           href="mailto:jesuslovesyoulearnaboutgod@gmail.com?subject=Anonymous%20Prayer%20Request&body=Hi%20%F0%9F%92%9B%0A%0AI%E2%80%99m%20requesting%20prayer%20for%3A%0A%0A%5BWrite%20your%20prayer%20request%20here%5D%0A%0AThank%20you.%0A%0A%E2%80%94Anonymous">
+          ✨ Submit a Prayer (opens email)
+        </a>
+
+        <a class="btn secondary"
+           href="mailto:jesuslovesyoulearnaboutgod@gmail.com?subject=I%20Need%20Encouragement&body=Hi%20%F0%9F%92%9B%0A%0AI%E2%80%99d%20love%20prayer%20and%20encouragement.%0A%0AHere%E2%80%99s%20what%E2%80%99s%20going%20on%3A%0A%0A%5BType%20here%5D">
+          💌 Ask for encouragement
+        </a>
+      </div>
+
+      <p class="small muted" style="margin-top:10px">
+        If your email app doesn’t open, copy this address:
+        <strong>jesuslovesyoulearnaboutgod@gmail.com</strong>
+      </p>
+    </section>
+
+    <footer>
+      <div class="small">© 2025 God Loves You • raspberry picnic + forest vibes + ladybugs 🐞🍓🌿</div>
+    </footer>
+  </main>
+
+  <script>
+    // Scripture topics
+    const verses = {
+      peace: [
+        "Philippians 4:6–7 — Do not be anxious... the peace of God... will guard your hearts and minds.",
+        "John 14:27 — Peace I leave with you; my peace I give to you.",
+        "Isaiah 26:3 — You keep in perfect peace those whose minds are stayed on You."
+      ],
+      fear: [
+        "Isaiah 41:10 — Do not fear, for I am with you... I will strengthen you.",
+        "2 Timothy 1:7 — God gave us a spirit not of fear but of power and love and self-control.",
+        "Psalm 56:3 — When I am afraid, I put my trust in You."
+      ],
+      anxiety: [
+        "1 Peter 5:7 — Cast all your anxiety on Him because He cares for you.",
+        "Matthew 6:34 — Do not worry about tomorrow... today has enough trouble of its own.",
+        "Philippians 4:6 — In everything by prayer... let your requests be made known to God."
+      ],
+      hope: [
+        "Romans 15:13 — May the God of hope fill you with all joy and peace as you trust in Him.",
+        "Jeremiah 29:11 — Plans to prosper you... plans to give you hope and a future.",
+        "Psalm 42:11 — Put your hope in God, for I will yet praise Him."
+      ],
+      forgiveness: [
+        "1 John 1:9 — If we confess our sins, He is faithful and just to forgive us.",
+        "Ephesians 4:32 — Forgive one another, as God in Christ forgave you.",
+        "Psalm 103:12 — As far as the east is from the west, so far has He removed our sins."
+      ],
+      guidance: [
+        "Proverbs 3:5–6 — Trust in the Lord... He will make your paths straight.",
+        "Psalm 119:105 — Your word is a lamp to my feet and a light to my path.",
+        "James 1:5 — If any of you lacks wisdom, let him ask of God..."
+      ],
+      grief: [
+        "Psalm 34:18 — The Lord is near to the brokenhearted.",
+        "Matthew 5:4 — Blessed are those who mourn, for they shall be comforted.",
+        "Revelation 21:4 — He will wipe away every tear..."
+      ],
+      strength: [
+        "Isaiah 40:31 — Those who hope in the Lord will renew their strength.",
+        "Psalm 46:1 — God is our refuge and strength, an ever-present help in trouble.",
+        "2 Corinthians 12:9 — My grace is sufficient for you... power is made perfect in weakness."
+      ],
+      lonely: [
+        "Deuteronomy 31:6 — He will never leave you nor forsake you.",
+        "Psalm 27:10 — Though my father and mother forsake me, the Lord will receive me.",
+        "Hebrews 13:5 — I will never leave you nor forsake you."
+      ],
+      healing: [
+        "Psalm 147:3 — He heals the brokenhearted and binds up their wounds.",
+        "Jeremiah 17:14 — Heal me, Lord, and I will be healed.",
+        "James 5:16 — Pray for one another, that you may be healed."
+      ]
+    };
+
+    const box = document.getElementById("scripture");
+    document.querySelectorAll(".tag").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const t = btn.getAttribute("data-topic");
+        const list = verses[t] || ["No verses found."];
+        box.textContent = list.join("\n\n");
+        box.scrollIntoView({ behavior: "smooth", block: "center" });
+      });
+    });
+
+    // LOTS of ladybugs (more + different paths)
+    const bugField = document.getElementById("bugField");
+    const bugCount = 18; // MORE LADYBUGS 🐞🐞🐞
+    for(let i=0;i<bugCount;i++){
+      const b = document.createElement("div");
+      b.className = "ladybug";
+      // pick a path
+      const path = i % 3;
+      b.style.animationName = path === 0 ? "crawlA" : (path === 1 ? "crawlB" : "crawlC");
+      b.style.animationDuration = (18 + Math.random()*22).toFixed(1) + "s";
+      b.style.animationDelay = (-Math.random()*20).toFixed(1) + "s";
+      b.style.top = (35 + Math.random()*55).toFixed(1) + "%";
+      b.style.left = (-200 - Math.random()*200).toFixed(0) + "px";
+      b.style.transform = `scale(${(0.72 + Math.random()*0.55).toFixed(2)})`;
+      b.style.opacity = (0.65 + Math.random()*0.30).toFixed(2);
+      bugField.appendChild(b);
+    }
+
+    // QUIZ
+    const results = {
+      john: {
+        title: "You’re most like John 💛",
+        text:
+`John was known for closeness to Jesus and learning how to RECEIVE love deeply.
+If you relate to John, you’re tender-hearted, loyal, and you thrive when you remember:
+you are loved.
+
+Try reading:
+• John 15:9–10
+• 1 John 4:18`
+      },
+      peter: {
+        title: "You’re most like Peter 🌿",
+        text:
+`Peter loved boldly—sometimes messy, sometimes brave, always learning.
+If you relate to Peter, you have a big heart and a strong spirit. God can shape your
+impulses into courage.
+
+Try reading:
+• Luke 22:31–32
+• John 21:15–17`
+      },
+      thomas: {
+        title: "You’re most like Thomas 🕊️",
+        text:
+`Thomas wanted truth and reassurance. Jesus didn’t shame him—He met him.
+If you relate to Thomas, you’re honest, thoughtful, and your faith grows when you
+bring your questions to God.
+
+Try reading:
+• John 20:24–29
+• Psalm 73:26`
+      },
+      matthew: {
+        title: "You’re most like Matthew 🍓",
+        text:
+`Matthew understood transformation. God can redeem your story and your mind.
+If you relate to Matthew, you’re practical, observant, and you love clarity—God will
+guide you one step at a time.
+
+Try reading:
+• Matthew 9:9–13
+• Proverbs 3:5–6`
+      }
+    };
+
+    function getChoice(name){
+      const el = document.querySelector(`input[name="${name}"]:checked`);
+      return el ? el.value : null;
+    }
+
+    document.getElementById("quizBtn").addEventListener("click", () => {
+      const q1 = getChoice("q1");
+      const q2 = getChoice("q2");
+      const q3 = getChoice("q3");
+      if(!q1 || !q2 || !q3){
+        alert("Answer all 3 questions first 💛");
+        return;
+      }
+      const counts = {john:0,peter:0,thomas:0,matthew:0};
+      counts[q1]++; counts[q2]++; counts[q3]++;
+
+      // find top
+      let top = "john";
+      for(const k in counts){
+        if(counts[k] > counts[top]) top = k;
+      }
+
+      const out = document.getElementById("quizResult");
+      out.style.display = "block";
+      out.innerHTML = `<strong>${results[top].title}</strong><div style="margin-top:6px; white-space:pre-wrap">${results[top].text}</div>`;
+      out.scrollIntoView({behavior:"smooth", block:"center"});
+    });
+
+    document.getElementById("quizReset").addEventListener("click", () => {
+      document.querySelectorAll('input[name="q1"],input[name="q2"],input[name="q3"]').forEach(i=>i.checked=false);
+      const out = document.getElementById("quizResult");
+      out.style.display = "none";
+      out.textContent = "";
+    });
+  </script>
+</body>
+</html>
